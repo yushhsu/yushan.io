@@ -1,0 +1,15 @@
+---
+import { site } from "../site";
+---
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <a class="site-footer__logo" href="/">{site.name}</a>
+    <ul class="site-footer__links">
+      <li><a href="/#about">About</a></li>
+      <li><a href="/#works">Selected Works</a></li>
+      <li><a href="/#services">Personal skills</a></li>
+      <li><a href={site.resume} target="_blank" rel="noopener">Download Resume</a></li>
+    </ul>
+    <p class="site-footer__location">{site.location}</p>
+  </div>
+</footer>
