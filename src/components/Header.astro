@@ -16,7 +16,7 @@ const home = path(lang, "/");
         <li><a href={`${home}#works`}>{t.nav.works}</a></li>
         <li><a href={`${home}#services`}>{t.nav.services}</a></li>
         <li>
-          <a class="lang-switch" href={switchPath(Astro.url.pathname, other)} hreflang={htmlLang[other]} lang={htmlLang[other]} aria-label={t.switchAria}>{t.switchLabel}</a>
+          <a class="lang-switch" href={switchPath(Astro.url.pathname, other)} hreflang={htmlLang[other]} lang={htmlLang[other]}>{t.switchLabel}<span class="visually-hidden"> – {t.switchAria}</span></a>
         </li>
       </ul>
     </nav>
