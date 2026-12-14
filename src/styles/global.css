@@ -221,6 +221,14 @@ strong { font-weight: 600; color: var(--black); }
   padding-bottom: 56px;
 }
 .hero__intro { grid-column: 2; grid-row: 1; }
+.hero__img {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: center;
+  width: 100%;
+  max-width: 848px;
+  mix-blend-mode: multiply; /* the PNG has a white background */
+}
 .hero__intro h2 { font-size: 48px; margin-bottom: 16px; }
 .hero__intro p { color: var(--grey); margin-bottom: 32px; }
 .hero__intro a { font-weight: 500; }
@@ -246,6 +254,7 @@ strong { font-weight: 600; color: var(--black); }
   .hero__intro { grid-column: 1; }
   .hero__intro h2 { font-size: 36px; }
   .hero__name { grid-column: 1; grid-row: 3; }
+  .hero__img { grid-row: 2; }
   .hero__scroll { display: none; }
 }
 

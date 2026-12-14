@@ -43,6 +43,7 @@ export const ui = {
       intro: "UX Designer with 3 years at ASUS, specializing in B2C e-commerce and accessibility",
       aboutLink: "About me",
       scroll: "Scroll to see more ↓",
+      imgAlt: "My skill set as a chain of linked rings: UX/UI design, front-end development, accessibility best practices, a user-centered approach, data analysis, and business objectives.",
     },
     about: {
       label: "About Me",
@@ -95,6 +96,7 @@ export const ui = {
       intro: "在 ASUS 擔任 3 年 UX Designer，專注 B2C 電商與無障礙設計",
       aboutLink: "關於我",
       scroll: "往下看更多 ↓",
+      imgAlt: "我的能力組合，以相扣的圓環呈現：UX/UI 設計、前端開發、無障礙最佳實踐、以使用者為中心、數據分析、商業目標。",
     },
     about: {
       label: "關於我",
@@ -104,7 +106,7 @@ export const ui = {
         { title: "使用者體驗設計師", org: "ASUS｜台灣 台北", date: "2022.04 – 2025.05" },
         { title: "電商網站專案", org: "六角學院前端工程訓練營｜遠端 + 實體", date: "2021.03 – 2021.11" },
         { title: "社群行銷實習生", org: "New Crazy Colours｜義大利 蒙札", date: "2020.07 – 2020.10" },
-        { title: "未來設計研究社", org: "Domus Academy X-Lab｜義大利 米蘭", date: "2020.02 – 2020.04" },
+        { title: "Future Design Research club", org: "Domus Academy X-Lab｜義大利 米蘭", date: "2020.02 – 2020.04" },
       ],
     },
     works: {
