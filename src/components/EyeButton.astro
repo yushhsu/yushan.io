@@ -1,0 +1,40 @@
+---
+// "Get in touch" button with two eyes that follow the pointer and blink.
+// The eyes are decorative; the link text carries the meaning.
+interface Props { href: string; label: string; hint: string }
+const { href, label, hint } = Astro.props;
+---
+<a class="eye-btn" href={href} data-eye-btn>
+  <span class="eye-btn__label">{label}</span>
+  <span class="visually-hidden">{hint}</span>
+  <span class="eye-btn__eyes" aria-hidden="true">
+    <span class="eye-btn__eye"><span class="eye-btn__pupil"></span></span>
+    <span class="eye-btn__eye"><span class="eye-btn__pupil"></span></span>
+  </span>
+</a>
+
+<script>
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const finePointer = window.matchMedia("(pointer: fine)").matches;
+  const pupils = [...document.querySelectorAll<HTMLElement>("[data-eye-btn] .eye-btn__pupil")];
+
+  if (!reduce && finePointer && pupils.length) {
+    const RANGE = 9; // how far the pupil can move from the centre, in px
+    let x = 0, y = 0, queued = false;
+    const draw = () => {
+      queued = false;
+      for (const p of pupils) {
+        const eye = p.parentElement!.getBoundingClientRect();
+        const dx = x - (eye.left + eye.width / 2);
+        const dy = y - (eye.top + eye.height / 2);
+        const dist = Math.hypot(dx, dy) || 1;
+        const k = Math.min(RANGE, dist / 12) / dist;
+        p.style.transform = `translate(${dx * k}px, ${dy * k}px)`;
+      }
+    };
+    window.addEventListener("pointermove", (e) => {
+      x = e.clientX; y = e.clientY;
+      if (!queued) { queued = true; requestAnimationFrame(draw); }
+    }, { passive: true });
+  }
+</script>
