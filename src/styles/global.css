@@ -250,7 +250,8 @@ strong { font-weight: 600; color: var(--black); }
 .hero__scroll:hover { text-decoration: underline; text-underline-offset: 4px; }
 
 @media (max-width: 800px) {
-  .hero__inner { grid-template-columns: 1fr; grid-template-rows: auto 1fr auto; }
+  .hero { min-height: 0; }
+  .hero__inner { grid-template-columns: 1fr; grid-template-rows: auto auto auto; gap: 32px; padding-top: 32px; }
   .hero__intro { grid-column: 1; }
   .hero__intro h2 { font-size: 36px; }
   .hero__name { grid-column: 1; grid-row: 3; }
