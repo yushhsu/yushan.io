@@ -1,15 +1,20 @@
 ---
 import { site } from "../site";
+import { ui, path, type Lang } from "../i18n";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const home = path(lang, "/");
 ---
 <footer class="site-footer">
   <div class="site-footer__inner">
-    <a class="site-footer__logo" href="/">{site.name}</a>
+    <a class="site-footer__logo" href={home}>{site.name}</a>
     <ul class="site-footer__links">
-      <li><a href="/#about">About</a></li>
-      <li><a href="/#works">Selected Works</a></li>
-      <li><a href="/#services">Personal skills</a></li>
-      <li><a href={site.resume} target="_blank" rel="noopener">Download Resume</a></li>
+      <li><a href={`${home}#about`}>{t.nav.about}</a></li>
+      <li><a href={`${home}#works`}>{t.footerWorks}</a></li>
+      <li><a href={`${home}#services`}>{t.nav.services}</a></li>
+      <li><a href={site.resume} target="_blank" rel="noopener">{t.resume}<span class="visually-hidden">{t.pdfNewTab}</span></a></li>
     </ul>
-    <p class="site-footer__location">{site.location}</p>
+    <p class="site-footer__location">{t.location}</p>
   </div>
 </footer>

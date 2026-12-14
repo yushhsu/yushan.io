@@ -12,7 +12,8 @@
   --pad: 80px;
   --max: 1440px;
   --header-h: 64px;
-  --font: "Inter Variable", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font: "Inter Variable", "Inter", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --font-display: "Archivo Variable", "Archivo", "Noto Sans TC", "PingFang TC", sans-serif;
 }
 
 @media (max-width: 1024px) {
@@ -89,9 +90,11 @@ strong { font-weight: 600; color: var(--black); }
   display: flex;
   align-items: center;
   gap: 16px;
-  font-size: 24px;
+  font-size: 13px;
   font-weight: 500;
-  letter-spacing: -0.04em;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  line-height: 1.6;
   color: var(--grey);
 }
 .label::before,
@@ -284,8 +287,10 @@ strong { font-weight: 600; color: var(--black); }
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 700px);
   gap: 40px;
+  align-items: start;
   padding-block: 100px 80px;
 }
+.statement .label { padding-top: 12px; }
 .statement p {
   font-size: 32px;
   font-weight: 500;
@@ -455,9 +460,10 @@ strong { font-weight: 600; color: var(--black); }
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 680px) minmax(0, 155px);
   gap: 40px;
+  align-items: start;
   padding-block: 64px 48px;
 }
-.cs-label { grid-column: 1; }
+.cs-label { grid-column: 1; padding-top: 4px; }
 .cs-body { grid-column: 2; padding-top: 6px; }
 .cs-body img { margin-top: 24px; }
 .cs-img-small { max-width: 335px !important; }
@@ -526,3 +532,53 @@ strong { font-weight: 600; color: var(--black); }
   white-space: nowrap;
   border: 0;
 }
+
+
+/* ===== Display type: bold condensed ===== */
+.display {
+  font-family: var(--font-display);
+  font-stretch: 75%;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.05;
+}
+.hero__name.display { text-transform: uppercase; line-height: 0.95; font-size: clamp(64px, 11vw, 160px); }
+.about__name.display { line-height: 1.05; }
+.cs-hero h1.display { line-height: 1.05; }
+.cs-next h2.display { line-height: 1.05; }
+
+/* small uppercase labels with wide tracking */
+.eyebrow {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--grey);
+}
+.services__num { letter-spacing: 0.2em; }
+
+/* ===== Language switch ===== */
+.lang-switch {
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  padding: 6px 12px !important;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  min-height: 32px;
+  display: inline-flex !important;
+  align-items: center;
+}
+.lang-switch:hover { background: var(--black); color: var(--white); text-decoration: none !important; }
+.site-header__nav { align-items: center; }
+
+/* ===== Chinese pages ===== */
+.lang-zh body { letter-spacing: 0.02em; }
+.lang-zh p,
+.lang-zh li { line-height: 1.75; }
+.lang-zh h1, .lang-zh h2, .lang-zh h3, .lang-zh h4 { letter-spacing: 0.01em; }
+.lang-zh .display { font-weight: 700; letter-spacing: 0.02em; }
+.lang-zh .about__name { white-space: normal; }
+.lang-zh .statement p { letter-spacing: 0.02em; line-height: 1.6; }
+.lang-zh .label, .lang-zh .cs-label, .lang-zh .eyebrow { letter-spacing: 0.3em; }

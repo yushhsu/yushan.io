@@ -1,0 +1,11 @@
+---
+import CasePage from "../../components/CasePage.astro";
+import { getWorks } from "../../works";
+
+export async function getStaticPaths() {
+  const works = await getWorks("zh");
+  return works.map((work) => ({ params: { slug: work.data.slug }, props: { work, works } }));
+}
+const { work, works } = Astro.props;
+---
+<CasePage lang="zh" work={work} works={works} />

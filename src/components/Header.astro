@@ -1,12 +1,23 @@
 ---
 import { site } from "../site";
+import { ui, path, switchPath, htmlLang, type Lang } from "../i18n";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const other: Lang = lang === "en" ? "zh" : "en";
+const home = path(lang, "/");
 ---
 <header class="site-header">
   <div class="site-header__inner">
-    <a class="site-header__logo" href="/">{site.name}</a>
-    <nav aria-label="Main">
+    <a class="site-header__logo" href={home}>{site.name}</a>
+    <nav aria-label={lang === "en" ? "Main" : "主選單"}>
       <ul class="site-header__nav">
-        {site.nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+        <li><a href={`${home}#about`}>{t.nav.about}</a></li>
+        <li><a href={`${home}#works`}>{t.nav.works}</a></li>
+        <li><a href={`${home}#services`}>{t.nav.services}</a></li>
+        <li>
+          <a class="lang-switch" href={switchPath(Astro.url.pathname, other)} hreflang={htmlLang[other]} lang={htmlLang[other]} aria-label={t.switchAria}>{t.switchLabel}</a>
+        </li>
       </ul>
     </nav>
   </div>

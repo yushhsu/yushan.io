@@ -1,79 +1,11 @@
 ---
-import { getCollection, render } from "astro:content";
-import Base from "../layouts/Base.astro";
+import CasePage from "../components/CasePage.astro";
+import { getWorks } from "../works";
 
 export async function getStaticPaths() {
-  const works = await getCollection("works");
+  const works = await getWorks("en");
   return works.map((work) => ({ params: { slug: work.data.slug }, props: { work, works } }));
 }
-
 const { work, works } = Astro.props;
-const { Content } = await render(work);
-const d = work.data;
-const next = d.next ? works.find((w) => w.data.slug === d.next) : undefined;
 ---
-<Base title={d.title} description={d.summary} image={`/images/${d.cover}`}>
-  <article class="container">
-    <header class="cs-hero">
-      <div>
-        <h1>{d.title}</h1>
-        <p class="cs-hero__summary">{d.summary}</p>
-        {d.links && (
-          <p class="cs-links">
-            {d.links.map((l) => <a class="btn" href={l.href} target="_blank" rel="noopener">{l.label} ↗<span class="visually-hidden">(opens in a new tab)</span></a>)}
-          </p>
-        )}
-      </div>
-      <dl class="cs-meta">
-        {d.meta.map((m) => (
-          <div>
-            <dt>{m.label}</dt>
-            <dd>{m.value}</dd>
-          </div>
-        ))}
-      </dl>
-    </header>
-
-    {d.carousel && (
-      <div class="cs-carousel" data-carousel>
-        <div class="cs-carousel__track" tabindex="0" aria-label="Project images, scroll horizontally">
-          {d.carousel.map((img, i) => (
-            <img src={`/images/${img}`} alt={`Project image ${i + 1} of ${d.carousel!.length}`} loading={i === 0 ? "eager" : "lazy"} />
-          ))}
-        </div>
-        <button class="cs-carousel__btn cs-carousel__btn--prev" type="button" aria-label="Previous image">‹</button>
-        <button class="cs-carousel__btn cs-carousel__btn--next" type="button" aria-label="Next image">›</button>
-      </div>
-    )}
-
-    <ul class="cs-overview">
-      {d.overview.map((o) => (
-        <li>
-          <h2>{o.label}</h2>
-          <p>{o.text}</p>
-        </li>
-      ))}
-    </ul>
-
-    <div class="cs-content">
-      <Content />
-    </div>
-
-    {next && (
-      <a class="cs-next" href={`/${next.data.slug}`}>
-        <p class="cs-next__eyebrow">Next</p>
-        <h2>{next.data.title}</h2>
-        <p>{next.data.summary}</p>
-      </a>
-    )}
-  </article>
-</Base>
-
-<script>
-  document.querySelectorAll<HTMLElement>("[data-carousel]").forEach((root) => {
-    const track = root.querySelector<HTMLElement>(".cs-carousel__track")!;
-    const step = (dir: number) => track.scrollBy({ left: dir * track.clientWidth, behavior: "smooth" });
-    root.querySelector(".cs-carousel__btn--prev")!.addEventListener("click", () => step(-1));
-    root.querySelector(".cs-carousel__btn--next")!.addEventListener("click", () => step(1));
-  });
-</script>
+<CasePage lang="en" work={work} works={works} />
