@@ -70,16 +70,21 @@ const works = await getWorks(lang);
       <h2 class="label" id="services-title">{t.services.label}</h2>
       <p data-reveal>{t.services.statement}</p>
     </div>
-    <div class="container">
-      <ol class="services__list">
-        {t.services.items.map((s, i) => (
-          <li class="services__item">
-            <span class="services__num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
-            <h3>{s.title}</h3>
-            <p>{s.text}</p>
-          </li>
-        ))}
-      </ol>
+    <div class="services__scroll" data-gallery style={`--n: ${t.services.items.length}`}>
+      <div class="container services__stage">
+        <ol class="services__index" aria-hidden="true">
+          {t.services.items.map((s) => <li>{s.title}</li>)}
+        </ol>
+        <ol class="services__list">
+          {t.services.items.map((s, i) => (
+            <li class="services__item">
+              <span class="services__num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
     </div>
   </section>
 </Base>
@@ -130,5 +135,40 @@ const works = await getWorks(lang);
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
     update();
+  }
+
+  // Vertical gallery for "What I bring": the section pins while you scroll,
+  // the active item expands and the index on the left follows along.
+  // Desktop only; on small screens or with reduced motion the list stays static.
+  const gallery = document.querySelector<HTMLElement>("[data-gallery]");
+  const wide = window.matchMedia("(min-width: 901px)");
+  if (gallery && !reduce) {
+    const items = [...gallery.querySelectorAll<HTMLElement>(".services__item")];
+    const index = [...gallery.querySelectorAll<HTMLElement>(".services__index li")];
+    let current = -1;
+    const setActive = (i: number) => {
+      if (i === current) return;
+      current = i;
+      items.forEach((el, k) => el.classList.toggle("is-active", k === i));
+      index.forEach((el, k) => el.classList.toggle("is-active", k === i));
+    };
+    const tick = () => {
+      if (!wide.matches) return;
+      const r = gallery.getBoundingClientRect();
+      const scrollable = r.height - window.innerHeight;
+      const progress = Math.min(0.999, Math.max(0, -r.top / Math.max(1, scrollable)));
+      setActive(Math.floor(progress * items.length));
+    };
+    const apply = () => {
+      gallery.classList.toggle("is-gallery", wide.matches);
+      if (wide.matches) tick();
+    };
+    let queued = false;
+    window.addEventListener("scroll", () => {
+      if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; tick(); }); }
+    }, { passive: true });
+    wide.addEventListener("change", apply);
+    apply();
+    setActive(0);
   }
 </script>
