@@ -1,7 +1,7 @@
 ---
 title: "Tasty Nuts — E-Commerce Front-End Build"
 slug: tasty-nuts
-order: 5
+order: 3
 summary: "A multi-page nut shop with cart, checkout, and monthly delivery. I designed the UI and hand-coded the entire front end in 2021, then revisited it in 2026 with AI to fix accessibility and finish missing features."
 cover: tastynuts-cover.jpg
 coverAlt: ""
@@ -16,7 +16,7 @@ overview:
   - { label: "The project", text: "Tasty Nuts is an online shop for nuts and gift boxes, built as the capstone of the Hexschool Front-End Bootcamp. Shoppers can browse products, add items to a cart, check out, and sign up for a monthly delivery plan." }
   - { label: "My role", text: "I designed the UI and wrote every page a user sees, in hand-coded HTML, SCSS, and JavaScript, with no templates and no AI tools. My teammate built the .NET back end and API." }
   - { label: "2026 update", text: "Five years later, I came back to the project with Claude as a coding assistant to audit it against WCAG 2.1 AA, finish features that never worked, and refresh the visual design." }
-next: design-for-all
+next: strategic-and-service-design
 ---
 
 <div class="cs-split cs-split--center">

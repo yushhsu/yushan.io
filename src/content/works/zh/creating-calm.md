@@ -1,7 +1,7 @@
 ---
 title: "遠距工作者的 IoT 身心平衡設計"
 slug: creating-calm
-order: 4
+order: 5
 summary: "幫遠距工作的人在工作和自己之間找到平衡。結合物聯網（IoT）技術，不是用來控制，而是用更有人性的方式陪伴，讓使用者對自己更有信心。"
 cover: 9j266c4hZWhD5ahkMkEWcvd88Q.png
 meta:
@@ -12,7 +12,7 @@ overview:
   - { label: "負責內容", text: "做深入的市場和使用者研究，設計體驗的細節元素，也負責 app 和網站設計。重點放在使用者需求、打造有吸引力的體驗，讓整體使用起來順暢。" }
   - { label: "做法", text: "用深度訪談、Persona、利害關係人分析、生態系地圖、服務藍圖、顧客旅程地圖、原型製作和價值主張圖來引導設計。" }
   - { label: "目標", text: "幫使用者在生活中找到平衡和內心的平靜，用更有人性的方式結合 IoT 技術，像陪伴一樣讓使用者更有自信。" }
-next: tasty-nuts
+next: design-for-all
 ---
 
 <section class="cs-section">

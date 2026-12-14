@@ -12,7 +12,7 @@ overview:
   - { label: "負責內容", text: "和行銷、產品、工程等跨部門團隊合作，確保設計調整符合使用者需求和品牌策略。定義問題、設計功能和流程，產出 wireframe 交給 UI 設計師執行。" }
   - { label: "做法", text: "針對不同文化做在地化研究，方法包括競品分析、各國需求蒐集、GA 數據、熱點圖分析和使用者訪談。" }
   - { label: "目標", text: "為全球使用者重新設計官網的購物體驗，優化關鍵接觸點，改善使用者旅程和品牌互動。用數據找出影響最大的因素，同時確保設計能擴充、在各平台上都好用。" }
-next: strategic-and-service-design
+next: tasty-nuts
 ---
 
 <section class="cs-section">

@@ -1,7 +1,7 @@
 ---
 title: "Wellness Service Design - Technogym"
 slug: strategic-and-service-design
-order: 3
+order: 4
 summary: "Envision and Design a service design solution to offer premium experiences in the field of wellness, inside the gym : Wealthy people / Between 40 and 60 years old / Busy in their successful career / Want to keep a wellness lifestyle / Share wellness lifestyle with their family"
 cover: VrkGw3eJqJgksjfkQQQGSTDW6o.jpg
 meta:

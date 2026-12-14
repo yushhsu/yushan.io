@@ -12,7 +12,7 @@ overview:
   - { label: "Responsibilities", text: "Collaborated with cross-functional teams including marketing, product management, and engineering to ensure design changes aligned with user needs and brand strategy. Defined problems, designed features and workflows, and delivered wireframes to UI designers for implementation" }
   - { label: "Approach", text: "Conducted comprehensive research to localize the design across cultural contexts, using methods such as competitive analysis, country-specific requirement gathering, GA insights, heatmap analysis, and user interviews" }
   - { label: "Target", text: "Redesigned the official website’s shopping experience for worldwide users by optimizing key touchpoints to improve user journeys and brand interaction. Leveraged data-driven insights to identify high-impact factors while ensuring scalability and responsive engagement across platforms" }
-next: strategic-and-service-design
+next: tasty-nuts
 ---
 
 <section class="cs-section">

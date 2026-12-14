@@ -1,7 +1,7 @@
 ---
 title: "IoT UX for Remote Workers' Wellbeing"
 slug: creating-calm
-order: 4
+order: 5
 summary: "Aim to balance the life of people who smart working and themselves. Combine the Internet of things, IOT technology to not control but in more humanity way make user feeling more confidence on themselves."
 cover: 9j266c4hZWhD5ahkMkEWcvd88Q.png
 meta:
@@ -12,7 +12,7 @@ overview:
   - { label: "Responsibilities", text: "Did in-depth market and user research, built detailed experience design elements, and designed both the app and website. Focused on user needs, creating engaging experiences, and making everything feel seamless." }
   - { label: "Approach", text: "Utilized in-depth interviews, persona development, stakeholder analysis, ecosystem mapping, service blueprinting, customer journey mapping, prototyping, and the value proposition canvas to guide the design process" }
   - { label: "Target", text: "Aim to balance the life of people, to find themselves inner peace. Connecting with the IOT technology in more humanity way make user feeling more confidence as accompany." }
-next: tasty-nuts
+next: design-for-all
 ---
 
 <section class="cs-section">

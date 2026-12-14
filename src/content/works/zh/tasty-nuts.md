@@ -1,7 +1,7 @@
 ---
 title: "Tasty Nuts — 電商網站前端實作"
 slug: tasty-nuts
-order: 5
+order: 3
 summary: "多頁式的堅果電商，有購物車、結帳和月配送。2021 年 UI 設計和整個前端都由我手寫完成；2026 年我用 AI 協助回頭修正無障礙問題，並補完當初沒做好的功能。"
 cover: tastynuts-cover.jpg
 coverAlt: ""
@@ -16,7 +16,7 @@ overview:
   - { label: "專案介紹", text: "Tasty Nuts 是販售堅果和禮盒的網路商店，是六角學院前端工程訓練營的結業專案。使用者可以瀏覽商品、加入購物車、結帳，也能訂閱月配送。" }
   - { label: "我的角色", text: "UI 由我設計，使用者看得到的每一頁都由我用 HTML、SCSS、JavaScript 手寫完成，沒有套版，也沒有用 AI 工具。後端和 API 由組員用 .NET 開發。" }
   - { label: "2026 更新", text: "五年後，我用 Claude 當 coding assistant 回頭檢視這個專案：依 WCAG 2.1 AA 檢查、補完當初沒做好的功能，並更新視覺設計。" }
-next: design-for-all
+next: strategic-and-service-design
 ---
 
 <div class="cs-split cs-split--center">

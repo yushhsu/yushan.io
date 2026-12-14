@@ -1,7 +1,7 @@
 ---
 title: "健身房服務設計 - Technogym"
 slug: strategic-and-service-design
-order: 3
+order: 4
 summary: "為健身房設計一套高端健康服務，目標族群是：經濟條件好、40 到 60 歲、事業忙碌、想維持健康生活，也想和家人一起分享這種生活方式的人。"
 cover: VrkGw3eJqJgksjfkQQQGSTDW6o.jpg
 meta:
