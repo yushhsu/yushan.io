@@ -592,3 +592,9 @@ strong { font-weight: 600; color: var(--black); }
 .lang-zh .about__name { white-space: normal; }
 .lang-zh .statement p { letter-spacing: 0.02em; line-height: 1.6; }
 .lang-zh .label, .lang-zh .cs-label, .lang-zh .eyebrow { letter-spacing: 0.3em; }
+
+/* ===== Scroll reveal for statements ===== */
+/* Muted colour #8f8f8f keeps 3:1 contrast, the minimum for large text (WCAG 1.4.3). */
+.statement p.is-reveal { color: #8f8f8f; }
+.reveal-unit { transition: color 0.35s ease-out; }
+.reveal-unit.is-lit { color: var(--black); }
