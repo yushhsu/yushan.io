@@ -26,6 +26,7 @@ export const ui = {
     nav: { about: "About", works: "Works", services: "Personal skills" },
     footerWorks: "Selected Works",
     resume: "Download Resume",
+    privacyLink: "Privacy",
     resumeBtn: "Download CV/Resume",
     contact: {
       label: "Get in touch",
@@ -85,6 +86,7 @@ export const ui = {
     nav: { about: "關於我", works: "作品", services: "專業能力" },
     footerWorks: "精選作品",
     resume: "下載履歷",
+    privacyLink: "隱私權說明",
     resumeBtn: "下載履歷",
     contact: {
       label: "寄信給我",

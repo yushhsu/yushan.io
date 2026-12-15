@@ -1,0 +1,75 @@
+---
+import Base from "../layouts/Base.astro";
+import { site } from "../site";
+import type { Lang } from "../i18n";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const updated = { en: "December 15, 2026", zh: "2026 年 12 月 15 日" }[lang];
+const optOut = "https://tools.google.com/dlpage/gaoptout";
+const googleUse = "https://policies.google.com/technologies/partner-sites";
+const adSettings = "https://adssettings.google.com/";
+---
+<Base lang={lang} title={lang === "en" ? "Privacy" : "隱私權說明"}>
+  <article class="container legal">
+    {lang === "en" ? (
+      <>
+        <h1 class="display">Privacy</h1>
+        <p class="legal__updated">Last updated: {updated}</p>
+
+        <h2>What this site collects</h2>
+        <p>This is my personal portfolio. I use Google Analytics 4 to understand how people use it, so I can make it better. Google Analytics uses cookies and collects:</p>
+        <ul>
+          <li>Pages you view, how long you stay, and how far you scroll</li>
+          <li>Clicks on links and buttons, such as the email button, the resume download, and project cards</li>
+          <li>Your approximate location (country and city), device, browser, and the site you came from</li>
+          <li>Age range and interests, through Google signals, shown to me only as totals across many visitors</li>
+        </ul>
+        <p>I can't see who you are. I don't collect your name or email through analytics, and I don't use this data for advertising.</p>
+
+        <h2>When you email me</h2>
+        <p>The "Get in touch" button opens your own email app. Nothing is sent until you send the email yourself. I only use your email to reply to you.</p>
+
+        <h2>How to opt out</h2>
+        <ul>
+          <li>Install the <a href={optOut} target="_blank" rel="noopener">Google Analytics opt-out browser add-on<span class="visually-hidden"> (opens in a new tab)</span></a>.</li>
+          <li>Block or delete cookies in your browser settings.</li>
+          <li>Turn off ad personalization in your <a href={adSettings} target="_blank" rel="noopener">Google ad settings<span class="visually-hidden"> (opens in a new tab)</span></a>.</li>
+        </ul>
+        <p>Learn more about <a href={googleUse} target="_blank" rel="noopener">how Google uses information from sites that use its services<span class="visually-hidden"> (opens in a new tab)</span></a>.</p>
+
+        <h2>Contact</h2>
+        <p>Questions about this page: <a href={`mailto:${site.email}`}>{site.email}</a></p>
+      </>
+    ) : (
+      <>
+        <h1 class="display">隱私權說明</h1>
+        <p class="legal__updated">最後更新：{updated}</p>
+
+        <h2>這個網站收集哪些資料</h2>
+        <p>這是我的個人作品集。我使用 Google Analytics 4 了解大家怎麼瀏覽這個網站，讓網站更好用。Google Analytics 會使用 Cookie，並收集以下資料：</p>
+        <ul>
+          <li>瀏覽了哪些頁面、停留多久、捲動到哪裡</li>
+          <li>點擊連結和按鈕，例如寄信按鈕、下載履歷、作品卡片</li>
+          <li>大概的所在地區（國家、城市）、裝置、瀏覽器，以及從哪個網站連過來</li>
+          <li>透過 Google 信號取得的年齡層和興趣，我只看得到許多訪客的統計數字</li>
+        </ul>
+        <p>我看不到你是誰。分析資料不包含你的姓名或 email，我也不會把這些資料用在廣告上。</p>
+
+        <h2>寄信給我時</h2>
+        <p>點「寄信給我」會打開你自己的郵件程式，信件要等你自己按下傳送才會寄出。你的 email 只會用來回覆你。</p>
+
+        <h2>如何停止被追蹤</h2>
+        <ul>
+          <li>安裝 <a href={optOut} target="_blank" rel="noopener">Google Analytics 停用外掛程式<span class="visually-hidden">（會開新分頁）</span></a>。</li>
+          <li>在瀏覽器設定中封鎖或清除 Cookie。</li>
+          <li>在 <a href={adSettings} target="_blank" rel="noopener">Google 廣告設定<span class="visually-hidden">（會開新分頁）</span></a>中關閉個人化廣告。</li>
+        </ul>
+        <p>想了解更多，可以看 <a href={googleUse} target="_blank" rel="noopener">Google 如何使用合作網站的資訊<span class="visually-hidden">（會開新分頁）</span></a>。</p>
+
+        <h2>聯絡我</h2>
+        <p>對這份說明有任何問題：<a href={`mailto:${site.email}`}>{site.email}</a></p>
+      </>
+    )}
+  </article>
+</Base>
