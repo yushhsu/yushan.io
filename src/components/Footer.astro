@@ -13,8 +13,8 @@ const home = path(lang, "/");
       <li><a href={`${home}#about`}>{t.nav.about}</a></li>
       <li><a href={`${home}#works`}>{t.footerWorks}</a></li>
       <li><a href={`${home}#services`}>{t.nav.services}</a></li>
-      <li><a href={mailto(t.contact.subject, t.contact.body)}>{site.email}<span class="visually-hidden">{t.contact.hint}</span></a></li>
-      <li><a href={site.resume} target="_blank" rel="noopener">{t.resume}<span class="visually-hidden">{t.pdfNewTab}</span></a></li>
+      <li><a href={mailto(t.contact.subject, t.contact.body)} data-track="contact_click" data-track-location="footer">{site.email}<span class="visually-hidden">{t.contact.hint}</span></a></li>
+      <li><a href={site.resume} target="_blank" rel="noopener" data-track="resume_download" data-track-location="footer">{t.resume}<span class="visually-hidden">{t.pdfNewTab}</span></a></li>
     </ul>
     <p class="site-footer__location">{t.location}</p>
   </div>

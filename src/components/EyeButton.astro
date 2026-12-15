@@ -1,10 +1,10 @@
 ---
 // "Get in touch" button with two eyes that follow the pointer and blink.
 // The eyes are decorative; the link text carries the meaning.
-interface Props { href: string; label: string; hint: string }
-const { href, label, hint } = Astro.props;
+interface Props { href: string; label: string; hint: string; track?: string }
+const { href, label, hint, track = "about" } = Astro.props;
 ---
-<a class="eye-btn" href={href} data-eye-btn>
+<a class="eye-btn" href={href} data-eye-btn data-track="contact_click" data-track-location={track}>
   <span class="eye-btn__label">{label}</span>
   <span class="visually-hidden">{hint}</span>
   <span class="eye-btn__eyes" aria-hidden="true">

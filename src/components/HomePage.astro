@@ -30,8 +30,8 @@ const works = await getWorks(lang);
       <p class="about__name display">{t.about.name}</p>
       <p class="about__bio" set:html={t.about.bio} />
       <div class="about__actions">
-        <EyeButton href={mailto(t.contact.subject, t.contact.body)} label={t.contact.label} hint={t.contact.hint} />
-      <a class="btn btn--outline" href={site.resume} target="_blank" rel="noopener">
+        <EyeButton href={mailto(t.contact.subject, t.contact.body)} label={t.contact.label} hint={t.contact.hint} track="about" />
+      <a class="btn btn--outline" href={site.resume} target="_blank" rel="noopener" data-track="resume_download" data-track-location="about">
           {t.resumeBtn}
           <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3 7 9"/></svg>
           <span class="visually-hidden">{t.pdfNewTab}</span>
@@ -57,7 +57,7 @@ const works = await getWorks(lang);
     <ul class="container works">
       {works.map((w) => (
         <li>
-          <a class="work-card" href={path(lang, `/${w.data.slug}`)}>
+          <a class="work-card" href={path(lang, `/${w.data.slug}`)} data-track="work_card_click" data-track-work={w.data.slug}>
             <div class="work-card__media">
               <img src={`/images/${w.data.cover}`} alt={w.data.coverAlt} width="596" height="389" loading="lazy" />
               <p class="work-card__overlay" aria-hidden="true">{w.data.summary}</p>

@@ -5,6 +5,7 @@ import "../styles/global.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import { ui, htmlLang, langs, switchPath, type Lang } from "../i18n";
+import { site } from "../site";
 
 interface Props {
   lang: Lang;
@@ -37,6 +38,18 @@ const ogImage = image ? new URL(image, Astro.site).href : undefined;
     <meta property="og:locale" content={lang === "zh" ? "zh_TW" : "en_US"} />
     {ogImage && <meta property="og:image" content={ogImage} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {site.gaId && (
+      <>
+        <script async src={`https://www.googletagmanager.com/gtag/js?id=${site.gaId}`}></script>
+        <script is:inline define:vars={{ gaId: site.gaId, lang }}>
+          window.dataLayer = window.dataLayer || [];
+          function gtag() { dataLayer.push(arguments); }
+          window.gtag = gtag;
+          gtag("js", new Date());
+          gtag("config", gaId, { site_language: lang });
+        </script>
+      </>
+    )}
     {lang === "zh" && (
       <>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -52,5 +65,22 @@ const ogImage = image ? new URL(image, Astro.site).href : undefined;
       <slot />
     </main>
     <Footer lang={lang} />
+    <script>
+      // Custom GA4 events: any element with data-track="event_name" sends that
+      // event when clicked, with its data-track-* attributes as parameters.
+      document.addEventListener("click", (e) => {
+        const el = (e.target as HTMLElement).closest<HTMLElement>("[data-track]");
+        const gtag = (window as any).gtag;
+        if (!el || typeof gtag !== "function") return;
+        const params: Record<string, string> = {};
+        for (const [key, value] of Object.entries(el.dataset)) {
+          if (key.startsWith("track") && key !== "track" && value) {
+            const name = key.slice(5).replace(/[A-Z]/g, (c) => "_" + c.toLowerCase()).replace(/^_/, "");
+            params[name] = value;
+          }
+        }
+        gtag("event", el.dataset.track, params);
+      });
+    </script>
   </body>
 </html>
