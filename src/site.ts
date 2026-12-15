@@ -4,7 +4,7 @@ export const site = {
   resume: "/resume.pdf",
   email: "yu.3hsu@gmail.com",
   // Google Analytics 4 measurement ID (G-XXXXXXXXXX). Leave empty to turn tracking off.
-  gaId: "",
+  gaId: "G-T7QT2ZCEDR",
 };
 
 /** mailto: link with a pre-filled subject and body */
