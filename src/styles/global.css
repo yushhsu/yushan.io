@@ -609,8 +609,10 @@ strong { font-weight: 600; color: var(--black); }
 /* ===== "What I bring" vertical gallery (desktop, JS on) ===== */
 .services__index { display: none; }
 
+/* Each card holds for --step of scrolling: about two mouse-wheel notches (~100px each). */
 .services__scroll.is-gallery {
-  height: calc(var(--n) * 60vh + 100vh);
+  --step: 200px;
+  height: calc(var(--n) * var(--step) + 100vh);
   position: relative;
 }
 .is-gallery .services__stage {
