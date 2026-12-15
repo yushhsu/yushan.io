@@ -728,3 +728,9 @@ strong { font-weight: 600; color: var(--black); }
   .eye-btn, .eye-btn__pupil { transition: none; }
   .eye-btn__eye { animation: none; }
 }
+
+/* Mobile / touch: text-only contact button, same shape as the other buttons */
+@media (max-width: 900px), (hover: none) {
+  .eye-btn { padding: 12px 18px; gap: 0; }
+  .eye-btn__eyes { display: none; }
+}
