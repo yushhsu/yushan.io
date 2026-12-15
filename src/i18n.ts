@@ -30,7 +30,7 @@ export const ui = {
     contact: {
       label: "Get in touch",
       hint: "(opens your email app)",
-      subject: "[Company] – [Role or project]",
+      subject: "Hello from [Name] at [Company]",
       body: "Hi Yu Shan,\n\nI'm [name] from [company]. I'd like to talk with you about [role / project].\n\n[A few details: team, timeline, location or remote]\n\nBest,\n[Name]",
     },
     pdfNewTab: "(PDF, opens in a new tab)",
@@ -89,7 +89,7 @@ export const ui = {
     contact: {
       label: "寄信給我",
       hint: "（會開啟你的郵件程式）",
-      subject: "【公司名稱】職缺／合作邀約 - 職位或專案名稱",
+      subject: "【聯繫】公司名稱 - 姓名",
       body: "瑀珊你好，\n\n我是【公司名稱】的【姓名】，想跟你聊聊【職缺／專案】。\n\n【簡單說明：團隊、時程、地點或是否遠端】\n\n【姓名】敬上",
     },
     pdfNewTab: "（PDF，會開新分頁）",
