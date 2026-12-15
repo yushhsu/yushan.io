@@ -24,6 +24,17 @@ const ogImage = image ? new URL(image, Astro.site).href : undefined;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>
+      // Pick the theme before the page paints, so dark-mode visitors never see a white flash.
+      (function () {
+        var saved = null;
+        try { saved = localStorage.getItem("theme"); } catch (e) {}
+        var dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.dataset.theme = dark ? "dark" : "light";
+      })();
+    </script>
+    <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1a1a1a" media="(prefers-color-scheme: dark)" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical.href} />
@@ -65,6 +76,27 @@ const ogImage = image ? new URL(image, Astro.site).href : undefined;
       <slot />
     </main>
     <Footer lang={lang} />
+    <script>
+      // Theme toggle: remembers the choice; without a saved choice it follows the system.
+      const root = document.documentElement;
+      const toggles = document.querySelectorAll<HTMLButtonElement>("[data-theme-toggle]");
+      const sync = () => toggles.forEach((b) => b.setAttribute("aria-pressed", String(root.dataset.theme === "dark")));
+      toggles.forEach((b) =>
+        b.addEventListener("click", () => {
+          const next = root.dataset.theme === "dark" ? "light" : "dark";
+          root.dataset.theme = next;
+          b.dataset.trackTo = next;
+          try { localStorage.setItem("theme", next); } catch (e) {}
+          sync();
+        })
+      );
+      window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (e) => {
+        let saved = null;
+        try { saved = localStorage.getItem("theme"); } catch (err) {}
+        if (!saved) { root.dataset.theme = e.matches ? "dark" : "light"; sync(); }
+      });
+      sync();
+    </script>
     <script>
       // Custom GA4 events: any element with data-track="event_name" sends that
       // event when clicked, with its data-track-* attributes as parameters.
