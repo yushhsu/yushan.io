@@ -45,8 +45,8 @@ export const ui = {
     imageOf: (i: number, n: number) => `Project image ${i} of ${n}`,
 
     hero: {
-      welcome: "Welcome.",
-      intro: "UX Designer with 3 years at ASUS, specializing in B2C e-commerce and accessibility",
+      welcome: "UX & IA Designer",
+      intro: "UX Designer with 3 years at ASUS, specializing in B2C e-commerce and accessibility. Currently open to UX roles.",
       aboutLink: "About me",
       scroll: "Scroll to see more ↓",
       imgAlt: "My skill set as a chain of linked rings: UX/UI design, front-end development, accessibility best practices, a user-centered approach, data analysis, and business objectives.",
@@ -104,8 +104,8 @@ export const ui = {
     imageOf: (i: number, n: number) => `專案圖片 ${i} / ${n}`,
 
     hero: {
-      welcome: "歡迎。",
-      intro: "在 ASUS 擔任 3 年 UX Designer，專注 B2C 電商與無障礙設計",
+      welcome: "UX／IA 設計師",
+      intro: "在 ASUS 擔任 3 年 UX Designer，專注 B2C 電商與無障礙設計。正在找 UX 相關的工作機會。",
       aboutLink: "關於我",
       scroll: "往下看更多 ↓",
       imgAlt: "我的能力組合，以相扣的圓環呈現：UX/UI 設計、前端開發、無障礙最佳實踐、以使用者為中心、數據分析、商業目標。",

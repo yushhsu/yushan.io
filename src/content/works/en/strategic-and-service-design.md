@@ -24,7 +24,7 @@ next: creating-calm
 <h2 class="cs-label">Design target</h2>
 <div class="cs-body">
 
-We did many kinds of research, which included Mystery shopping, Guerrilla interview and quality interview. According to their income and their lifestyle...etc. From these interviews, we know more about their lifestyle, what they consider more and also what's their hobbit
+We did many kinds of research, which included Mystery shopping, Guerrilla interview and quality interview. According to their income and their lifestyle...etc. From these interviews, we learned more about their lifestyle, what matters most to them, and their hobbies.
 
 <div class="cs-img-row">
 <img src="/images/DztuRrOnPvTnEEzA4bhnkyFFlwQ.jpg" alt="" loading="lazy">

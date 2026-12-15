@@ -19,7 +19,7 @@ next: design-for-all
 <h2 class="cs-label">Design target</h2>
 <div class="cs-body">
 
-At the beginning, I noticed that during the quarantine the whole environment was extremely quite. Thus I did some research about how the voice bring the impact for us. There are the result I highlight. There are some interesting case study people's feeling, It's points that sounds are creating the atmosphere easily for user, especially during these smart working situation.
+At the beginning, I noticed that during the quarantine everything around me was extremely quiet. So I researched how sound affects us. There are the result I highlight. There are some interesting case study people's feeling, It's points that sounds are creating the atmosphere easily for user, especially during these smart working situation.
 
 <img src="/images/UVZhk4hNXtixmnF1lPs2PtWOVCM.png" alt="" class="cs-img-small" loading="lazy">
 
